@@ -1,0 +1,16 @@
+{{define "register"}}
+<section class="form-section">
+  <h2>Register</h2>
+  {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+  <form action="/register" method="post">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" required>
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" required>
+    <button type="submit">Register</button>
+  </form>
+  <p>Already have an account? <a href="/login">Login</a></p>
+</section>
+{{end}}
