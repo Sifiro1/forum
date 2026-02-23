@@ -20,7 +20,7 @@ func GetRegister(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
-	renderPage(w, map[string]interface{}{"LoggedIn": false}, "register.html")
+	renderPage(w, map[string]interface{}{"LoggedIn": false}, "register")
 }
 
 // PostRegister handles registration.
@@ -40,7 +40,7 @@ func PostRegister(w http.ResponseWriter, r *http.Request) {
 	if email == "" || username == "" || password == "" {
 		renderPage(w, map[string]interface{}{
 			"Error": "All fields are required", "LoggedIn": false,
-		}, "register.html")
+		}, "register")
 		return
 	}
 
@@ -52,7 +52,7 @@ func PostRegister(w http.ResponseWriter, r *http.Request) {
 	if exists {
 		renderPage(w, map[string]interface{}{
 			"Error": "Email is already taken", "LoggedIn": false,
-		}, "register.html")
+		}, "register")
 		return
 	}
 	exists, err = database.UsernameExists(username)
@@ -63,7 +63,7 @@ func PostRegister(w http.ResponseWriter, r *http.Request) {
 	if exists {
 		renderPage(w, map[string]interface{}{
 			"Error": "Username is already taken", "LoggedIn": false,
-		}, "register.html")
+		}, "register")
 		return
 	}
 
@@ -91,7 +91,7 @@ func GetLogin(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/", http.StatusFound)
 		return
 	}
-	renderPage(w, map[string]interface{}{"LoggedIn": false}, "login.html")
+	renderPage(w, map[string]interface{}{"LoggedIn": false}, "login")
 }
 
 // PostLogin handles login; one session per user (cookie with UUID).
@@ -110,7 +110,7 @@ func PostLogin(w http.ResponseWriter, r *http.Request) {
 	if email == "" || password == "" {
 		renderPage(w, map[string]interface{}{
 			"Error": "Email and password are required", "LoggedIn": false,
-		}, "login.html")
+		}, "login")
 		return
 	}
 
@@ -118,13 +118,13 @@ func PostLogin(w http.ResponseWriter, r *http.Request) {
 	if err != nil || user == nil {
 		renderPage(w, map[string]interface{}{
 			"Error": "Invalid email or password", "LoggedIn": false,
-		}, "login.html")
+		}, "login")
 		return
 	}
 	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(password)); err != nil {
 		renderPage(w, map[string]interface{}{
 			"Error": "Invalid email or password", "LoggedIn": false,
-		}, "login.html")
+		}, "login")
 		return
 	}
 

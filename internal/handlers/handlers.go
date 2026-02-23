@@ -95,7 +95,7 @@ func ViewPost(w http.ResponseWriter, r *http.Request) {
 		"Comments":   comments,
 		"Categories": categories,
 	}
-	renderPage(w, data, "post.html")
+	renderPage(w, data, "post")
 }
 
 // NewPostForm shows create post form (auth required).
@@ -111,7 +111,7 @@ func NewPostForm(w http.ResponseWriter, r *http.Request) {
 	categories, _ := database.AllCategories()
 	renderPage(w, map[string]interface{}{
 		"LoggedIn": true, "Categories": categories,
-	}, "newpost.html")
+	}, "newpost")
 }
 
 // CreatePost creates a post (auth required).
